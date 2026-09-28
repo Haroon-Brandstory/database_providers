@@ -33,6 +33,13 @@ const nextConfig = {
     },
     // DO NOT add i18n config here when using next-intl
     trailingSlash: true,
+    async redirects() {
+        return ['', '/dubai', '/in', '/my', '/sg', '/ae'].map((prefix) => ({
+            source: `${prefix}/farming-industry-emai-list/`,
+            destination: `${prefix}/farming-industry-email-list/`,
+            permanent: true,
+        }));
+    },
     // EN locale-free + legal rewrites live in src/proxy.js (Set lookup)
     // to avoid Next.js 1000+ custom-routes warning from per-slug rewrites.
 

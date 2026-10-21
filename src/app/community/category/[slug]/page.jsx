@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PostList from "@/components/community/PostList";
 import {
     communityCategories,
+    communityMetaTitle,
     getCategoryBySlug,
     getPostsByCategory,
 } from "@/lib/communityData";
@@ -16,13 +17,13 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
     const category = getCategoryBySlug(slug);
     if (!category) {
-        return { title: "Category not found | Database Providers" };
+        return { title: communityMetaTitle("Category not found") };
     }
 
     return generateSeoMetadata({
         locale: "en",
         slug: `community/category/${slug}`,
-        title: `${category.title} | Community | Database Providers`,
+        title: communityMetaTitle(category.title),
         description: category.description,
         noIntl: true,
     });

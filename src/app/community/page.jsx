@@ -1,6 +1,7 @@
 import CommunityHub from "@/components/community/CommunityHub";
 import {
     communityGuides,
+    communityMetaTitle,
     getCategoriesWithCounts,
     getFeaturedPosts,
     getRecentPosts,
@@ -11,7 +12,7 @@ export async function generateMetadata() {
     return generateSeoMetadata({
         locale: "en",
         slug: "community",
-        title: "Community | Database Providers",
+        title: communityMetaTitle("Community"),
         description:
             "Ask questions and find guides about B2B lists, data quality, outreach, and account support in the Database Providers community.",
         noIntl: true,

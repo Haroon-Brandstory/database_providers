@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowLeft, FiCheck } from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 import { HiOutlineDocumentText } from "react-icons/hi";
 import PostReplyForm from "./PostReplyForm";
 import { getCategoryBySlug, getPostPath, TEAM_AUTHOR } from "@/lib/communityData";
@@ -32,25 +32,15 @@ function AnswerCard({ answer }) {
     return (
         <article
             id={answer.id}
-            className={`rounded-2xl border bg-white p-5 md:p-6 shadow-sm ${
-                answer.accepted
-                    ? "border-[#34a853]/40 ring-1 ring-[#34a853]/15"
-                    : "border-[#dadce0]"
-            }`}
+            className="rounded-2xl border border-[#dadce0] bg-white p-5 md:p-6 shadow-sm"
         >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="mb-4">
                 <AuthorRow
                     name={answer.authorName || TEAM_AUTHOR}
                     avatar={answer.authorAvatar}
                     date={answer.createdAt}
                     size="sm"
                 />
-                {answer.accepted ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ea] px-2.5 py-1 text-[11px] font-medium text-[#137333]">
-                        <FiCheck className="text-sm" aria-hidden />
-                        Accepted answer
-                    </span>
-                ) : null}
             </div>
 
             {answer.bodyHtml ? (

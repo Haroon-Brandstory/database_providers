@@ -85,19 +85,19 @@ export default function FooterMenu() {
 							<a href="mailto:sales@thedatabaseproviders.com" className="text-[#D0D0D0] text-sm hover:text-[#2C6BFF]">sales@thedatabaseproviders.com</a>
 						</div>
 						<div className="flex gap-4 mt-2">
-							<a href="https://www.facebook.com/databaseprovidersbangalore/" aria-label="Facebook" className="hover:text-[#2C6BFF]">
+							<a href="https://www.facebook.com/thedatabaseprovider/" target="_blank" aria-label="Facebook" className="hover:text-[#2C6BFF]">
 								<Image src="/footer/footer-soc-icon1.svg" width={25} height={25} alt="" />
 							</a>
-							<a href="https://in.linkedin.com/company/thedatabase-providers" aria-label="LinkedIn" className="hover:text-[#2C6BFF]">
+							<a href="https://in.linkedin.com/company/thedatabase-providers" aria-label="LinkedIn" target="_blank" className="hover:text-[#2C6BFF]">
 								<Image src="/footer/footer-soc-icon2.svg" width={25} height={25} alt="" />
 							</a>
-							<a href="https://x.com/db_providers" aria-label="X" className="hover:text-[#2C6BFF]">
+							<a href="https://x.com/db_providers" target="_blank" aria-label="X" className="hover:text-[#2C6BFF]">
 								<Image src="/footer/footer-soc-icon3.svg" width={25} height={25} alt="" />
 							</a>
-							<a href="https://www.instagram.com/thedatabaseproviders/" aria-label="Instagram" className="hover:text-[#2C6BFF]">
+							<a href="https://www.instagram.com/thedatabaseproviders/" target="_blank" aria-label="Instagram" className="hover:text-[#2C6BFF]">
 								<Image src="/footer/footer-soc-icon4.svg" width={25} height={25} alt="" />
 							</a>
-							<a href="https://www.youtube.com/channel/UC8ag8pQbzFAkmsgB4a99QAA" aria-label="YouTube" className="hover:text-[#2C6BFF]">
+							<a href="https://www.youtube.com/channel/UC8ag8pQbzFAkmsgB4a99QAA" aria-label="YouTube" target="_blank" className="hover:text-[#2C6BFF]">
 								<Image src="/footer/footer-soc-icon5.svg" width={25} height={25} alt="" />
 							</a>
 						</div>

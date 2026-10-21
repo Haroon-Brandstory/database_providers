@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-28T13:14:45.730Z",
+  "generatedAt": "2026-10-21T06:15:44.004Z",
   "posts": [
     {
       "slug": "apac-coverage-for-vp-marketing-titles",
@@ -26,6 +26,18 @@
       "authorAvatar": "/community/avatars/07.svg",
       "replyCount": 2,
       "searchText": "Best way to push contacts into Salesforce We get CSV exports today. Anyone using a cleaner Salesforce import mapping for title, company, and LinkedIn URL fields? Map Email as external ID when possible, keep Company as Account Name match, and store LinkedIn URL in a custom field. Deduplicate before import. Also map Title carefully — we use a staging object, dedupe on email, then Account VLOOKUP. Saved a lot of duplicate Accounts."
+    },
+    {
+      "slug": "can-a-startup-buy-b2b-contact-data-without-a-monthly-subscription",
+      "title": "Can a startup buy B2B contact data without a monthly subscription? - Database Providers Community",
+      "categorySlug": "Buyer Situation",
+      "createdAt": "2026-09-18",
+      "featured": false,
+      "metaDescription": "Startups can buy B2B contact data without a monthly subscription. Compare one-time list purchases with subscription platforms and pick what fits your budget.",
+      "authorName": "samir.zayed",
+      "authorAvatar": "/community/avatars/01.svg",
+      "replyCount": 5,
+      "searchText": "Can a startup buy B2B contact data without a monthly subscription? - Database Providers Community Can a startup buy B2B contact data without a monthly subscription? Yes. Not every data provider sells subscriptions. Some sell lists as a one-time purchase: you define your filters, pay for that set of contacts, and you're done. For an early-stage startup testing one or two segments, that's usually far cheaper than paying for platform seats every month. The trade-off is that a subscription platform lets you keep searching and pulling new contacts whenever you want. If your team prospects every single day across lots of segments, a subscription can make sense. If you're running a few focused campaigns, a one-time list is the simpler choice. Only buy what you'll actually use in the next few weeks. Contact data goes out of date over time, so a big list that sits unused for six months loses value. Buy smaller and more often, matched to your campaigns. We're a seed-stage SaaS team and went with Database Providers for exactly this reason. It was a bulk one-time purchase with no plan and no contract lock-in. They compiled the list fresh for our order, so we weren't paying for a stale file. Whichever route you take, read the terms before paying. Check whether you can use the data in more than one campaign, whether there's a replacement policy for bounced contacts, and whether there's any automatic renewal hidden in the checkout."
     },
     {
       "slug": "can-i-filter-by-crm-or-marketing-stack",
@@ -80,6 +92,18 @@
       "searchText": "GDPR-friendly outreach with purchased B2B lists Can we use a purchased B2B contact list for outreach in Europe without creating GDPR problems? Purchased B2B data is not automatically GDPR-compliant simply because it contains work contact details. Before outreach, document where the data came from, what fields were collected, the intended use, your lawful-basis assessment, and how people will be informed about the processing. You should also maintain opt-out and suppression controls and check the electronic-marketing rules that apply in each target country. Your legal or privacy team should approve the final outreach process for your specific use case. The biggest issue for us was not the list purchase itself but proving the source and setting up a clear process for notices, objections and suppression. We also separated countries instead of treating all European outreach the same, because email and direct-marketing requirements can differ by market. Ask the provider for sourcing and compliance documentation before importing anything into your CRM."
     },
     {
+      "slug": "how-do-i-buy-a-verified-texas-healthcare-email-list",
+      "title": "How do I buy a verified Texas healthcare email list? - Database Providers Community",
+      "categorySlug": "Location",
+      "createdAt": "2026-09-16",
+      "featured": false,
+      "metaDescription": "Buying a Texas healthcare email list? How to define the right roles, cities and specialties, what to ask the vendor, and how to verify the data.",
+      "authorName": "Magnus L.",
+      "authorAvatar": "/community/avatars/01.svg",
+      "replyCount": 5,
+      "searchText": "How do I buy a verified Texas healthcare email list? - Database Providers Community How do I buy a verified Texas healthcare email list? Start by being specific about who you need. \"Healthcare in Texas\" is huge. Do you want hospital administrators, practice managers, physicians by specialty, or procurement heads at clinics? And which areas: Houston, Dallas–Fort Worth, San Antonio, Austin, or the whole state? The tighter the brief, the better the list and the less you pay for contacts you won't use. Always ask for a sample before buying. Check 20–30 records by hand on LinkedIn or the practice's website. If the names, titles and practices check out, that's a good sign. If half of them have moved on, walk away. On compliance: people often worry about HIPAA here, but HIPAA covers patient health information, not the business contact details of providers. What does apply to your emails is CAN-SPAM, so include your physical address, use honest subject lines, and honor opt-outs quickly. I'm not a lawyer, so check with your counsel for your specific use. We bought a Texas list from Database Providers last quarter for dental and orthopedic practices. They built it to our filters, by specialty, city and role, and it was a one-time purchase with no subscription. The data was compiled when we ordered it, which mattered to us because healthcare staff move around a lot. One more tip: ask which fields come with each record. For outreach to healthcare you usually want the practice name, specialty, address, direct phone and email at the very least. Some vendors also include NPI numbers for physicians, which makes it much easier to match records against your CRM."
+    },
+    {
       "slug": "how-long-does-list-delivery-usually-take",
       "oldSlug": "order-delivery-timeline",
       "title": "How long does list delivery usually take?",
@@ -117,6 +141,18 @@
       "authorAvatar": "https://www.thedatabaseproviders.com/pricing-plan/db_bubble.png",
       "replyCount": 2,
       "searchText": "Is It Legal to Buy an Email List in Germany? | Community | Database Providers We are expanding into the DACH region and want to run outbound to German manufacturing firms. Someone on our legal team said buying a list is illegal in Germany. Is that actually true, or are they being overly cautious? Buying the data is not illegal in Germany — sending to it without consent generally is, and that distinction is what your legal team is reacting to. German courts have consistently read the UWG as requiring prior consent for commercial email, including business-to-business, which makes Germany the strictest of the major European markets. There is no broad B2B carve-out of the kind the UK gives corporate subscribers or the Netherlands allows under legitimate interest. What this means practically for a DACH expansion: Email-first outbound into Germany does not work the way it does in the US or UK. Teams that succeed there use the purchased data differently — as an account and contact map for LinkedIn outreach, telephone contact within the permitted rules, event invitations, and targeted advertising audiences. The data is the targeting layer, not the send list. If email is essential, consent has to be collected first. That means a German-language landing page, a gated asset worth downloading, and an opt-in that meets UWG standards — with the purchased file used to drive traffic to it through paid channels rather than through the inbox. This is why we ask which market you are targeting before we build a file. For Germany we will tell you plainly that a standard outbound list is the wrong instrument, and we will build the account-mapping file instead — firmographics, decision-maker names and titles, and company-level detail, without positioning it as something you can cold-email. Our German coverage sits in the manufacturing and industrial verticals where it is deepest, and we will show you the count for your exact segment before you commit to anything. This is general guidance, not legal advice. Your obligations depend on your entity, your channel mix and your use of the data — confirm with German counsel before launch. Adding the operational side: Austria follows Germany closely, so treat DACH as one regime rather than three. Switzerland is the exception — it operates an opt-out model for B2B, which makes it the practical entry point for a DACH campaign. Several clients start in Switzerland to prove the offer, then move into Germany through consented channels once they have case studies in the local language."
+    },
+    {
+      "slug": "is-it-legal-to-send-cold-emails-to-a-purchased-b2b-email-list-in-the-usa",
+      "title": "Is it legal to send cold emails to a purchased B2B email list in the USA? - Database Providers Community",
+      "categorySlug": "Compliance",
+      "createdAt": "2026-09-20",
+      "featured": false,
+      "metaDescription": "Cold emailing a purchased B2B list in the USA is generally legal under CAN-SPAM if you follow its rules. Here is what you must include and when other laws apply.",
+      "authorName": "katharinawinkler50",
+      "authorAvatar": "/community/avatars/01.svg",
+      "replyCount": 5,
+      "searchText": "Is it legal to send cold emails to a purchased B2B email list in the USA? - Database Providers Community Is it legal to send cold emails to a purchased B2B email list in the USA? In the US, generally yes. The CAN-SPAM Act doesn't require prior consent for commercial email, including B2B. It sets rules you have to follow instead: no false or misleading header information, no deceptive subject lines, a valid physical postal address, a clear way to opt out, and opt-out requests honored within 10 business days. Not legal advice, so have your counsel review your setup. Remember that you're responsible for compliance even if an agency or a tool does the sending for you. The FTC can hold both the company whose product is promoted and the sender liable, and penalties are assessed per email, so a mistake on a large send gets expensive fast. Watch out for non-US contacts in your list. CAN-SPAM covers US law, but if the list includes people in Canada, CASL applies and it's much stricter about consent. If it includes people in the EU or UK, GDPR applies. Filter your list by country before you send. Practically: keep your suppression list up to date and apply it to every new list you buy, so people who opted out never get emailed again. Ask your data vendor how the contacts were sourced too. We use Database Providers, and they were straightforward about where the data comes from, which made our internal compliance review easier. Legal isn't the same as effective. Even when you're fully compliant, sending irrelevant emails at volume will get you marked as spam. Keep your segments tight, personalize the first line, and send in moderate volumes. Following the rules keeps you out of trouble, but relevance is what gets replies."
     },
     {
       "slug": "my-bounce-rate-spiked-and-i-dont-know-why",
@@ -184,6 +220,18 @@
       "searchText": "Seeing higher bounce than expected after export Exported a verified manufacturing segment and bounce sat around 8% on first send. Is that normal? Any checklist before blaming the file? Check suppression and whether the sending domain was warmed. Also confirm you did not mix old CRM contacts into the same campaign. Bounce around that range often points to sending hygiene or list mixing rather than a single export issue. We had ~7% bounce until we stopped merging an old CRM suppress list into the same campaign. After a clean verified-only send, bounce dropped under 3%."
     },
     {
+      "slug": "what-is-the-best-way-to-build-an-email-list-for-manufacturing-companies",
+      "title": "What is the best way to build an email list for manufacturing companies? - Database Providers Community",
+      "categorySlug": "Industry",
+      "createdAt": "2026-09-22",
+      "featured": false,
+      "metaDescription": "Build an email list for manufacturing companies by targeting the right NAICS codes, roles and company sizes. Combine bought data, events and content to grow it.",
+      "authorName": "weizhang83",
+      "authorAvatar": "/community/avatars/01.svg",
+      "replyCount": 5,
+      "searchText": "What is the best way to build an email list for manufacturing companies? - Database Providers Community What is the best way to build an email list for manufacturing companies? Define the segment first. Manufacturing covers NAICS codes 31–33, which is a very wide range, so narrow it down: which sub-sectors (food processing, metal fabrication, plastics, electronics), what company size, and which roles. Plant managers, operations heads, maintenance managers and procurement are usually the people who buy for the factory floor. Buying a targeted list is the fastest way to get started. Filter by NAICS or SIC code, employee count, state and job title. Ask for a sample and check that the titles are real operations roles and not just generic info@ addresses. Don't ignore offline channels. Trade shows and industry associations are still big in manufacturing. Collect contacts at booths and follow up quickly while the conversation is still fresh. We built our first manufacturing list through Database Providers, filtering by sub-sector and role. It was a one-time purchase compiled for our order, and then we layered our trade show contacts on top. The combination worked better than either source alone. For long-term growth, give them a reason to opt in. Manufacturing buyers respond to practical content like spec sheets, cost calculators, maintenance checklists and case studies with real numbers. Put those behind a simple form and your list grows with people who actually want to hear from you."
+    },
+    {
       "slug": "which-email-list-should-a-saas-company-buy-to-reach-hr-managers",
       "oldSlug": "https://www.thedatabaseproviders.com/pricing-plan/db_bubble.png",
       "title": "Which Email List Should a SaaS Company Buy to Reach HR Managers? | Community | Database Providers",
@@ -195,6 +243,18 @@
       "authorAvatar": "https://www.thedatabaseproviders.com/pricing-plan/db_bubble.png",
       "replyCount": 2,
       "searchText": "Which Email List Should a SaaS Company Buy to Reach HR Managers? | Community | Database Providers We are a 45-person HR tech SaaS company. First time buying data. I have budget for one list and I don't want to get this wrong. What should I actually be asking for? For a first HR-tech purchase, specify on two axes and stay loose on everything else: HR function at decision-making seniority, and the company-size band where your product actually works. Those two determine whether the message makes sense to the reader and whether the deal is possible at all. Every additional filter multiplies the reduction in available records, and a list narrowed on five axes is usually too small to learn anything from. The specification that matters, in order: Function over title string. Targeting 'HR Manager' as a keyword misses Head of People, People Operations Lead, Talent Director and a dozen other variants of the same buyer. Ask for the HR function with a seniority band, not a title match. Company size as a hard filter. Most HR tech has a real floor and ceiling — a tool built for 200-person companies fails at 20 and fails at 20,000. Set that boundary firmly, because contacts outside it waste send volume and generate the complaints that damage sender reputation. Industry only if your pitch changes. If you would send the identical email to a logistics firm and a law firm, industry segmentation costs you records and buys you nothing. Our global HR coverage runs to roughly 653K records, with about 415K in the United States — deep enough that you can afford to be specific on function and seniority without dropping below a workable volume. On sizing: work backwards from pipeline. If you need ten opportunities and roughly a third of meetings convert, that is around thirty meetings, which at a 2% positive reply rate means a list in the low thousands. Buy to what you can actually send over the next six to eight weeks, not more — data decays from the day it is compiled, and the tail of an oversized file will be stale before you reach it. One structural point that matters for a 45-person company testing a channel: this is a one-time purchase. No seat licence, no credit balance to burn down, no annual renewal. You own the file. That is the difference between testing outbound as a channel and committing to a platform contract before you know whether it works. Send us the function, seniority band and company-size range and we will return a free sample from that exact segment. Run it through your own verification tool before you buy the full volume — that is what the sample is for. Note for healthcare outreach in the US: CAN-SPAM governs the send, but if your messaging touches patient data or clinical claims, FDA promotional rules and your own regulatory review apply on top. Physician contact data is business contact information and is not protected health information, so HIPAA does not apply to the list itself — but it does apply to anything a recipient sends back to you."
+    },
+    {
+      "slug": "why-are-so-many-emails-bouncing-from-the-b2b-list-i-bought",
+      "title": "Why are so many emails bouncing from the B2B list I bought? - Database Providers Community",
+      "categorySlug": "Pain Point",
+      "createdAt": "2026-09-14",
+      "featured": false,
+      "metaDescription": "Hard bounces from a purchased B2B list usually mean stale data. See why it happens, what to fix first, and how to protect your sender reputation.",
+      "authorName": "andrei.kozlov",
+      "authorAvatar": "/community/avatars/01.svg",
+      "replyCount": 5,
+      "searchText": "Why are so many emails bouncing from the B2B list I bought? - Database Providers Community Why are so many emails bouncing from the B2B list I bought? Almost always it's the age of the data. People change jobs, companies switch domains, and mailboxes get shut down all the time. A list that was compiled months ago and resold again and again will be full of dead addresses by the time it reaches you. Ask the vendor one simple question: on what date were these records last verified? If they can't give you a date, that tells you most of what you need to know. Stop sending to that list until you've cleaned it. Run the remaining contacts through an email verification tool and remove anything flagged invalid, along with risky catch-all addresses. Hard bounces don't just waste one campaign. Mailbox providers watch them, and a high bounce rate can start pushing your good emails into spam too. Also check how you're sending. If you blasted the whole file from your main company domain on day one, you've made the damage worse. Use a separate domain for cold outreach, warm it up gradually, and send in small batches so you can catch a bad segment before it hurts your reputation. We had the same problem with a pre-built list. What fixed it for us was switching to a vendor that compiles the data when you place the order instead of selling a file that's been sitting on a shelf. We used Database Providers for our last two campaigns. The records were pulled and verified for our order, and our bounce rate dropped noticeably compared with the old list. Before you write it off completely, read the vendor's replacement policy. Many will credit or replace addresses that hard bounce within a set window, but only if you report them quickly and send them your bounce logs. Export your bounce report now while it's fresh."
     }
   ],
   "guides": [

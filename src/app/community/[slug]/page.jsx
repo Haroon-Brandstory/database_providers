@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import PostDetail from "@/components/community/PostDetail";
 import {
     communityPosts,
+    communityMetaTitle,
     getPostBySlug,
     getRelatedPostSummaries,
     isReservedCommunitySegment,
@@ -18,18 +19,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     if (isReservedCommunitySegment(slug)) {
-        return { title: "Community | Database Providers" };
+        return { title: communityMetaTitle("Community") };
     }
 
     const post = getPostBySlug(slug);
     if (!post) {
-        return { title: "Post not found | Database Providers" };
+        return { title: communityMetaTitle("Post not found") };
     }
 
     return generateSeoMetadata({
         locale: "en",
         slug: `community/${slug}`,
-        title: `${post.title} | Community | Database Providers`,
+        title: communityMetaTitle(post.title),
         description: post.metaDescription,
         noIntl: true,
     });

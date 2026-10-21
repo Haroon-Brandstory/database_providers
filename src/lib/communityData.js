@@ -118,6 +118,22 @@ export function getPostPath(slug) {
     return `/community/${slug}/`;
 }
 
+const COMMUNITY_TITLE_SUFFIX = 'Database Providers Community';
+
+/** Meta title: "{page} - Database Providers Community" */
+export function communityMetaTitle(pageTitle) {
+    const cleaned = String(pageTitle || '')
+        .replace(/\s*[|\-–—]\s*Community\s*\|\s*Database Providers\s*$/i, '')
+        .replace(/\s*[|\-–—]\s*Database Providers Community\s*$/i, '')
+        .trim();
+
+    if (!cleaned || /^community$/i.test(cleaned)) {
+        return COMMUNITY_TITLE_SUFFIX;
+    }
+
+    return `${cleaned} - ${COMMUNITY_TITLE_SUFFIX}`;
+}
+
 export function searchCommunity(query) {
     const q = query.trim().toLowerCase();
     if (!q) {

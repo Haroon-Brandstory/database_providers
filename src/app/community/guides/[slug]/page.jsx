@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import GuideDetail from "@/components/community/GuideDetail";
 import {
     communityGuides,
+    communityMetaTitle,
     getGuideBySlug,
     getRelatedGuideSummaries,
     getRelatedPostSummaries,
@@ -19,13 +20,13 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
     const guide = getGuideBySlug(slug);
     if (!guide) {
-        return { title: "Guide not found | Database Providers" };
+        return { title: communityMetaTitle("Guide not found") };
     }
 
     return generateSeoMetadata({
         locale: "en",
         slug: `community/guides/${slug}`,
-        title: `${guide.title} | Community | Database Providers`,
+        title: communityMetaTitle(guide.title),
         description: guide.summary,
         noIntl: true,
     });

@@ -588,27 +588,54 @@ export default function LeadChatWidget() {
             }
 
             const message = buildLeadMessage(finalAnswers);
+            const phone = `${getCountryByCode(finalAnswers.countryCode).dial}${digitsOnly(finalAnswers.mobileNumber)}`;
+            const consentTimestamp = new Date().toISOString();
+            const pageUrl = window.location.href;
             const mondayData = {
                 first_name: finalAnswers.name.trim(),
                 email: finalAnswers.businessEmail.trim(),
-                phone: `${getCountryByCode(finalAnswers.countryCode).dial}${digitsOnly(finalAnswers.mobileNumber)}`,
+                phone,
                 company: finalAnswers.companyName.trim(),
                 years: "0",
                 services: "Contact Enquiry",
                 specialties: message,
                 emailMarketingConsent: emailMarketingConsent === true,
-                consentTimestamp: new Date().toISOString(),
-                pageUrl: window.location.href,
+                consentTimestamp,
+                pageUrl,
                 formId: "lead-chat",
             };
+            const mailData = {
+                name: finalAnswers.name.trim(),
+                businessEmail: finalAnswers.businessEmail.trim(),
+                mobileNumber: phone,
+                companyName: finalAnswers.companyName.trim(),
+                message,
+                emailMarketingConsent: emailMarketingConsent === true,
+                consentTimestamp,
+                pageUrl,
+                formId: "lead-chat",
+                source: "isChatbot",
+            };
 
-            const res = await fetch("/apiv2/monday", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(mondayData),
-            });
+            const [mondayResult, mailResult] = await Promise.allSettled([
+                fetch("/apiv2/monday", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(mondayData),
+                }),
+                fetch("/apiv2/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(mailData),
+                }),
+            ]);
 
-            if (!res.ok) {
+            const mondayOk =
+                mondayResult.status === "fulfilled" && mondayResult.value.ok;
+            const mailOk =
+                mailResult.status === "fulfilled" && mailResult.value.ok;
+
+            if (!mondayOk && !mailOk) {
                 setError("Could not send. Please try again.");
                 return;
             }

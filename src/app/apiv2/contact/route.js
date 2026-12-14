@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { formatConsentEvidence, sanitizeEnquiryConsent } from "@/lib/formConsent";
+import { appendLeadToSheet, normalizeLeadSource } from "@/lib/leadSheet";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -22,20 +23,24 @@ function createTransporter() {
   });
 }
 
-function teamEmailHtml({ name, businessEmail, mobileNumber, companyName, message, consentEvidence }) {
+function teamEmailHtml({ name, businessEmail, mobileNumber, companyName, message, consentEvidence, source }) {
   const year = new Date().getFullYear();
   return `
   <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #333; background-color: #f4f6fb; padding: 30px;">
     <div style="max-width: 640px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08);">
       <div style="background-color: #001667; color: #fff; padding: 22px 30px;">
         <p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;">The Database Providers</p>
-        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">New Contact Form Submission</h2>
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">New Website Lead</h2>
       </div>
       <div style="padding: 28px 30px;">
         <p style="margin: 0 0 18px; color: #555; font-size: 15px; line-height: 1.5;">
-          A new enquiry was submitted from the website contact form. Details below:
+          A new enquiry was submitted from the website. Details below:
         </p>
         <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+          <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid #eee; width: 140px; color: #001667; font-weight: 600; vertical-align: top;">Source</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #222;">${source}</td>
+          </tr>
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #eee; width: 140px; color: #001667; font-weight: 600; vertical-align: top;">Name</td>
             <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #222;">${name}</td>
@@ -61,7 +66,7 @@ function teamEmailHtml({ name, businessEmail, mobileNumber, companyName, message
         <div style="background: #f6f8fc; padding: 14px 16px; border-radius: 8px; color: #222; line-height: 1.6;">${consentEvidence}</div>
       </div>
       <div style="background-color: #f0f2f7; padding: 16px 30px; font-size: 12px; text-align: center; color: #666;">
-        <p style="margin: 0;">Auto-generated from thedatabaseproviders.com contact form.</p>
+        <p style="margin: 0;">Auto-generated from thedatabaseproviders.com.</p>
         <p style="margin: 6px 0 0;">© ${year} The Database Providers. All rights reserved.</p>
       </div>
     </div>
@@ -108,6 +113,7 @@ export async function POST(req) {
     const mobileNumber = String(body.mobileNumber ?? "").trim();
     const companyName = String(body.companyName ?? "").trim();
     const message = String(body.message ?? "").trim();
+    const source = normalizeLeadSource(body.source, body.formId);
     const consent = sanitizeEnquiryConsent(body);
 
     if (!name || !businessEmail || !mobileNumber || !companyName || !message) {
@@ -118,10 +124,6 @@ export async function POST(req) {
       return Response.json({ error: "Invalid email address" }, { status: 400 });
     }
 
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      return Response.json({ error: "Email is not configured" }, { status: 500 });
-    }
-
     const safe = {
       name: escapeHtml(name),
       businessEmail: escapeHtml(businessEmail),
@@ -129,18 +131,41 @@ export async function POST(req) {
       companyName: escapeHtml(companyName),
       message: escapeHtml(message),
       consentEvidence: escapeHtml(formatConsentEvidence(consent)),
+      source: escapeHtml(source),
     };
+
+    const sheetResult = await appendLeadToSheet({
+      timestamp: new Date().toISOString(),
+      source,
+      name,
+      email: businessEmail,
+      phone: mobileNumber,
+      company: companyName,
+      message,
+      pageUrl: consent.pageUrl,
+      formId: consent.formId,
+      emailMarketingConsent: consent.emailMarketingConsent,
+      consentTimestamp: consent.consentTimestamp,
+    });
+
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      return Response.json(
+        { error: "Email is not configured", sheetSaved: sheetResult.ok },
+        { status: 500 }
+      );
+    }
 
     const transporter = createTransporter();
     const from = `"The Database Providers" <${process.env.SMTP_USER}>`;
+    const sourceLabel = source === "isChatbot" ? "Chatbot" : "Contact Us";
 
     await Promise.all([
       transporter.sendMail({
         from,
-        to: "madhavan@brandstory.in",
-        cc: "sales@thedatabaseproviders.com,leads@brandstory.in,sapthagiri@brandstory.in",
+        to: "leads@brandstory.in,bala@brandstory.in",
+        cc: "sales@thedatabaseproviders.com,madhavan@brandstory.in,sapthagiri@brandstory.in",
         replyTo: businessEmail,
-        subject: `New Contact Enquiry — ${name}`,
+        subject: `New ${sourceLabel} Enquiry — ${name}`,
         html: teamEmailHtml(safe),
       }),
       transporter.sendMail({
@@ -151,7 +176,7 @@ export async function POST(req) {
       }),
     ]);
 
-    return Response.json({ success: true });
+    return Response.json({ success: true, sheetSaved: sheetResult.ok });
   } catch (error) {
     console.error("Contact email error:", error);
     return Response.json({ error: error.message || "Error sending email" }, { status: 500 });

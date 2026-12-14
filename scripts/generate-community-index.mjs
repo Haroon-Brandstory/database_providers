@@ -88,13 +88,42 @@ const guides = listHtml(GUIDES_DIR).map((slug) => {
     return parseGuide(slug, html);
 });
 
+function readExistingIndex() {
+    if (!fs.existsSync(OUTPUT)) return null;
+    try {
+        return JSON.parse(fs.readFileSync(OUTPUT, 'utf8'));
+    } catch {
+        return null;
+    }
+}
+
+function sameCommunityContent(existing, nextPosts, nextGuides) {
+    if (!existing || typeof existing !== 'object') return false;
+    return (
+        JSON.stringify(existing.posts ?? []) === JSON.stringify(nextPosts) &&
+        JSON.stringify(existing.guides ?? []) === JSON.stringify(nextGuides)
+    );
+}
+
+const existing = readExistingIndex();
+const contentUnchanged = sameCommunityContent(existing, posts, guides);
+
 const payload = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: contentUnchanged
+        ? existing.generatedAt || new Date().toISOString()
+        : new Date().toISOString(),
     posts,
     guides,
 };
 
-fs.writeFileSync(OUTPUT, `${JSON.stringify(payload, null, 2)}\n`);
-console.log(
-    `Generated community-index.json (posts:${posts.length}, guides:${guides.length})`
-);
+const nextJson = `${JSON.stringify(payload, null, 2)}\n`;
+if (fs.existsSync(OUTPUT) && fs.readFileSync(OUTPUT, 'utf8') === nextJson) {
+    console.log(
+        `community-index.json unchanged (posts:${posts.length}, guides:${guides.length})`
+    );
+} else {
+    fs.writeFileSync(OUTPUT, nextJson);
+    console.log(
+        `Generated community-index.json (posts:${posts.length}, guides:${guides.length})`
+    );
+}

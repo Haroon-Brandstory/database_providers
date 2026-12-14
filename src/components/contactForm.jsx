@@ -1,6 +1,8 @@
 "use client";
 import CountryCodeSelect from "@/components/CountryCodeSelect";
+import EnquiryConsentFields from "@/components/consent/EnquiryConsentFields";
 import { useNavHref } from "@/hooks/useNavHref";
+import { trackGenerateLead } from "@/lib/trackLead";
 import {
     DEFAULT_COUNTRY_CODE,
     digitsOnly,
@@ -20,6 +22,7 @@ const EMPTY_FORM = {
     mobileNumber: "",
     companyName: "",
     message: "",
+    emailMarketingConsent: false,
 };
 
 export default function ContactForm() {
@@ -140,27 +143,68 @@ export default function ContactForm() {
         if (Object.keys(error).length === 0) {
             setLoading(true);
             try {
+                const phone = `${getCountryByCode(normalized.countryCode).dial}${digitsOnly(normalized.mobileNumber)}`;
+                const cleanedMessage = normalized.message.replace(/\s+/g, " ").trim();
+
+                const consentTimestamp = new Date().toISOString();
+                const pageUrl = window.location.href;
                 const mondayData = {
                     first_name: normalized.name.trim(),
                     email: normalized.businessEmail.trim(),
-                    phone: `${getCountryByCode(normalized.countryCode).dial}${digitsOnly(normalized.mobileNumber)}`,
+                    phone,
                     company: normalized.companyName.trim(),
                     years: "0",
                     services: "Contact Enquiry",
-                    specialties: normalized.message.replace(/\s+/g, " ").trim(),
+                    specialties: cleanedMessage,
+                    emailMarketingConsent: normalized.emailMarketingConsent === true,
+                    consentTimestamp,
+                    pageUrl,
+                    formId: "contact-form",
                 };
 
-                const res = await fetch("/apiv2/monday", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(mondayData),
-                });
-                if (res.ok) {
+                const mailData = {
+                    name: normalized.name.trim(),
+                    businessEmail: normalized.businessEmail.trim(),
+                    mobileNumber: phone,
+                    companyName: normalized.companyName.trim(),
+                    message: cleanedMessage,
+                    emailMarketingConsent: normalized.emailMarketingConsent === true,
+                    consentTimestamp,
+                    pageUrl,
+                    formId: "contact-form",
+                };
+
+                const [mondayResult, mailResult] = await Promise.allSettled([
+                    fetch("/apiv2/monday", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(mondayData),
+                    }),
+                    fetch("/apiv2/contact", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(mailData),
+                    }),
+                ]);
+
+                const mondayOk =
+                    mondayResult.status === "fulfilled" && mondayResult.value.ok;
+                const mailOk =
+                    mailResult.status === "fulfilled" && mailResult.value.ok;
+
+                if (mondayOk && mailOk) {
+                    trackGenerateLead({ formId: "contact-form", pageType: "contact" });
                     toast.success("Message sent successfully!");
                     setFormData(EMPTY_FORM);
                     router.push(navHref("/thank-you"));
-                } else {
-                    toast.error("Failed to send message.");
+                } else if (mailOk && !mondayOk) {
+                    trackGenerateLead({ formId: "contact-form", pageType: "contact" });
+                    toast.success(
+                        `Form submitted to ${mailData.businessEmail}. We'll reach out to you soon.`
+                    );
+                    setFormData(EMPTY_FORM);
+                } else if (!mailOk) {
+                    toast.error("Failed to send message. Please try again.");
                 }
             } catch (err) {
                 toast.error("An error occurred. Try again.");
@@ -187,7 +231,10 @@ export default function ContactForm() {
     };
 
     return (
-        <div className="w-full bg-white rounded-2xl lg:p-10 p-6 drop-shadow-[0px_0px_35px_#0000001A]">
+        <div
+            className="w-full bg-white rounded-2xl lg:p-10 p-6 drop-shadow-[0px_0px_35px_#0000001A]"
+            data-clarity-mask="true"
+        >
             <form
                 className="flex flex-col gap-5"
                 onSubmit={handleFormSubmit}
@@ -298,6 +345,13 @@ export default function ContactForm() {
                         </div>
                     )}
                 </div>
+                <EnquiryConsentFields
+                    idPrefix="contact-form"
+                    emailMarketingConsent={formData.emailMarketingConsent}
+                    onEmailMarketingChange={(checked) =>
+                        setFormData((prev) => ({ ...prev, emailMarketingConsent: checked }))
+                    }
+                />
                 <button
                     type="submit"
                     className="mt-2 w-full cursor-pointer py-3 rounded-[30px] bg-[#0133E9] text-white font-medium text-lg shadow-md hover:from-blue-700 hover:bg-[#001444] transition-all flex items-center justify-center"

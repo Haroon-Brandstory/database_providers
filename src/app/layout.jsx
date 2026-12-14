@@ -4,6 +4,8 @@ import Script from "next/script";
 import { getLocale } from "next-intl/server";
 import ToasterWrapper from "./toasterWrapper";
 import LeadChatWidget from "@/components/lead-chat/LeadChatWidget";
+import ConsentProvider from "@/components/consent/ConsentProvider";
+import { getConsentInitScript } from "@/lib/consentInitScript";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -46,7 +48,12 @@ export default async function RootLayout({ children }) {
       <body
         className={`antialiased min-h-screen ${interDisplay.variable} ${interTight.variable}`}
       >
-        {/* ✅ Google Tag Manager Script */}
+        {/* Consent Mode v2 defaults must run before GTM. Source: https://developers.google.com/tag-platform/security/guides/consent */}
+        <Script
+          id="consent-mode-default"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: getConsentInitScript() }}
+        />
         <Script
           id="gtm-script"
           strategy="beforeInteractive"
@@ -59,7 +66,6 @@ export default async function RootLayout({ children }) {
           }}
         />
 
-        {/* ✅ Google Tag Manager (noscript) */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-WWP5P6K4"
@@ -68,10 +74,12 @@ export default async function RootLayout({ children }) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        <ToasterWrapper>
-          {children}
-        </ToasterWrapper>
-        <LeadChatWidget />
+        <ConsentProvider>
+          <ToasterWrapper>
+            {children}
+          </ToasterWrapper>
+          <LeadChatWidget />
+        </ConsentProvider>
       </body>
     </html>
   );

@@ -1,6 +1,8 @@
 "use client";
 
 import CountryCodeSelect from "@/components/CountryCodeSelect";
+import EnquiryConsentFields from "@/components/consent/EnquiryConsentFields";
+import { trackGenerateLead } from "@/lib/trackLead";
 import {
     DEFAULT_COUNTRY_CODE,
     digitsOnly,
@@ -106,6 +108,7 @@ export default function LeadChatWidget() {
     const [honeypot, setHoneypot] = useState("");
     const [started, setStarted] = useState(false);
     const [leadSubmitted, setLeadSubmitted] = useState(false);
+    const [emailMarketingConsent, setEmailMarketingConsent] = useState(false);
     const [sessionReady, setSessionReady] = useState(false);
     const listRef = useRef(null);
     const inputRef = useRef(null);
@@ -229,6 +232,7 @@ export default function LeadChatWidget() {
 
         setStepIndex(0);
         setAnswers(EMPTY_ANSWERS);
+        setEmailMarketingConsent(false);
         setMessages([{ role: "bot", text: CHAT_STEPS[0].bot }]);
         setDone(false);
         setPhase("lead");
@@ -592,6 +596,10 @@ export default function LeadChatWidget() {
                 years: "0",
                 services: "Contact Enquiry",
                 specialties: message,
+                emailMarketingConsent: emailMarketingConsent === true,
+                consentTimestamp: new Date().toISOString(),
+                pageUrl: window.location.href,
+                formId: "lead-chat",
             };
 
             const res = await fetch("/apiv2/monday", {
@@ -605,6 +613,7 @@ export default function LeadChatWidget() {
                 return;
             }
 
+            trackGenerateLead({ formId: "lead-chat", pageType: "chat" });
             markSubmittedAndFaq();
         } catch {
             setError("Something went wrong. Please try again.");
@@ -707,7 +716,10 @@ export default function LeadChatWidget() {
     const totalSteps = CHAT_STEPS.length;
 
     return (
-        <div className="lead-chat fixed bottom-5 right-5 z-[9998] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+        <div
+            className="lead-chat fixed bottom-5 right-5 z-[9998] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6"
+            data-clarity-mask="true"
+        >
             {panelVisible && (
                 <div
                     ref={panelRef}
@@ -948,6 +960,13 @@ export default function LeadChatWidget() {
                                             className="w-full rounded-[20px] bg-[#F6F6F6] px-4 py-3 text-[14px] text-black outline-none transition focus:ring-2 focus:ring-[#0133E9]/25"
                                         />
                                     )}
+                                    {stepIndex === CHAT_STEPS.length - 1 ? (
+                                        <EnquiryConsentFields
+                                            idPrefix="lead-chat"
+                                            emailMarketingConsent={emailMarketingConsent}
+                                            onEmailMarketingChange={setEmailMarketingConsent}
+                                        />
+                                    ) : null}
                                     <div className="flex gap-2">
                                         {currentStep.allowSkip && (
                                             <button

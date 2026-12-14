@@ -1,3 +1,5 @@
+import { formatConsentEvidence, sanitizeEnquiryConsent } from "@/lib/formConsent";
+
 export async function POST(req) {
     try {
         const body = await req.json();
@@ -11,6 +13,7 @@ export async function POST(req) {
             services,
             specialties,
         } = body;
+        const consent = sanitizeEnquiryConsent(body);
 
         const apiToken = process.env.MONDAY_API_TOKEN;
 
@@ -32,7 +35,7 @@ export async function POST(req) {
             lead_company: clean(first_name),
             numeric_mm0ppxzp: clean(years) || "0",
             dropdown_mm0pezmt: clean(services),
-            long_text_mm10d24v: clean(specialties),
+            long_text_mm10d24v: `${clean(specialties)}\n${formatConsentEvidence(consent)}`,
         };
 
         const boardId = "5026903123";

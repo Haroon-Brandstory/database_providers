@@ -12,7 +12,8 @@
     "build": "next build",
     "build:memory-safe": "npm run prebuild && cross-env NODE_OPTIONS=--max-old-space-size=3072 next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test src/lib/*.test.js"
   },
   "dependencies": {
     "@googleapis/sheets": "^13.0.2",

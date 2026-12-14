@@ -71,8 +71,9 @@ export default function CookieBanner({
           {prefsOpen ? "Cookie Preferences" : "Cookies and privacy choices"}
         </h2>
         <p className="mt-2 text-[14px] leading-relaxed text-[#393939]">
-          We use necessary cookies to run this site. Analytics, session recording, and advertising stay
-          off until you choose. Rejecting optional cookies is as easy as accepting them. Read the{" "}
+          We use necessary cookies to run this site. Optional cookies stay off until you Accept all or
+          save preferences. Manage preferences starts with categories on; uncheck any you do not want.
+          Rejecting optional cookies is as easy as accepting them. Read the{" "}
           <a href="/cookie-policy/" className="text-[#0133E9] underline">
             Cookie Policy
           </a>{" "}

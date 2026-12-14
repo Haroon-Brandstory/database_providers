@@ -28,6 +28,15 @@ function defaultCategories() {
   };
 }
 
+function acceptedCategories() {
+  return {
+    necessary: true,
+    analytics: true,
+    experience: true,
+    advertising: true,
+  };
+}
+
 function normalizeCategories(input) {
   const source = input && typeof input === "object" ? input : {};
   return {
@@ -242,6 +251,7 @@ module.exports = {
   CONSENT_OPEN_EVENT,
   CONSENT_CHANGE_EVENT,
   defaultCategories,
+  acceptedCategories,
   normalizeCategories,
   applyGpc,
   createConsentRecord,

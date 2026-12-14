@@ -137,8 +137,8 @@ export async function POST(req) {
     await Promise.all([
       transporter.sendMail({
         from,
-        to: "haroon@brandstory.in",
-        // cc: "sales@thedatabaseproviders.com,leads@brandstory.in",
+        to: "madhavan@brandstory.in",
+        cc: "sales@thedatabaseproviders.com,leads@brandstory.in,sapthagiri@brandstory.in",
         replyTo: businessEmail,
         subject: `New Contact Enquiry — ${name}`,
         html: teamEmailHtml(safe),

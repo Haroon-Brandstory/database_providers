@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const {
   CONSENT_VERSION,
   defaultCategories,
+  acceptedCategories,
   createConsentRecord,
   parseConsentRecord,
   toGoogleConsentState,
@@ -27,6 +28,15 @@ describe("consent defaults", () => {
       ad_user_data: "denied",
       ad_personalization: "denied",
       analytics_storage: "denied",
+    });
+  });
+
+  it("opens cookie preferences with every category accepted", () => {
+    assert.deepEqual(acceptedCategories(), {
+      necessary: true,
+      analytics: true,
+      experience: true,
+      advertising: true,
     });
   });
 });

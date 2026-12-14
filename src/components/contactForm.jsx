@@ -192,18 +192,18 @@ export default function ContactForm() {
                 const mailOk =
                     mailResult.status === "fulfilled" && mailResult.value.ok;
 
-                if (mondayOk && mailOk) {
+                if (mondayOk) {
                     trackGenerateLead({ formId: "contact-form", pageType: "contact" });
                     toast.success("Message sent successfully!");
                     setFormData(EMPTY_FORM);
                     router.push(navHref("/thank-you"));
-                } else if (mailOk && !mondayOk) {
+                } else if (mailOk) {
                     trackGenerateLead({ formId: "contact-form", pageType: "contact" });
                     toast.success(
                         `Form submitted to ${mailData.businessEmail}. We'll reach out to you soon.`
                     );
                     setFormData(EMPTY_FORM);
-                } else if (!mailOk) {
+                } else {
                     toast.error("Failed to send message. Please try again.");
                 }
             } catch (err) {

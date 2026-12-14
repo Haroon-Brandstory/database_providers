@@ -3,9 +3,10 @@
 import {
   CONSENT_CHANGE_EVENT,
   CONSENT_OPEN_EVENT,
+  acceptedCategories,
+  applyGpc,
   applyVendorConsent,
   createConsentRecord,
-  defaultCategories,
   emitConsentChange,
   persistConsent,
   readGpcEnabled,
@@ -15,6 +16,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import CookieBanner from "./CookieBanner";
 
 const ConsentContext = createContext(null);
+
+function draftCategories(categories) {
+  return applyGpc(categories || acceptedCategories(), readGpcEnabled());
+}
 
 export function useConsent() {
   const value = useContext(ConsentContext);
@@ -29,14 +34,14 @@ export default function ConsentProvider({ children }) {
   const [record, setRecord] = useState(null);
   const [bannerOpen, setBannerOpen] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
-  const [draft, setDraft] = useState(defaultCategories());
+  const [draft, setDraft] = useState(acceptedCategories());
 
   const persistAndApply = useCallback((nextRecord) => {
     persistConsent(nextRecord);
     applyVendorConsent(nextRecord);
     emitConsentChange(nextRecord);
     setRecord(nextRecord);
-    setDraft(nextRecord.categories);
+    setDraft(draftCategories(nextRecord.categories));
     setBannerOpen(false);
     setPrefsOpen(false);
   }, []);
@@ -60,17 +65,17 @@ export default function ConsentProvider({ children }) {
     if (stored) {
       applyVendorConsent(stored);
       setRecord(stored);
-      setDraft(stored.categories);
+      setDraft(draftCategories(stored.categories));
       setBannerOpen(false);
     } else {
       setBannerOpen(true);
-      setDraft(defaultCategories());
+      setDraft(draftCategories());
     }
     setReady(true);
 
     const openPrefs = () => {
       const current = readStoredConsent();
-      setDraft(current?.categories || defaultCategories());
+      setDraft(draftCategories(current?.categories));
       setPrefsOpen(true);
       setBannerOpen(true);
     };
@@ -85,7 +90,7 @@ export default function ConsentProvider({ children }) {
       record,
       hasChoice: Boolean(record),
       openPreferences: () => {
-        setDraft(record?.categories || defaultCategories());
+        setDraft(draftCategories(record?.categories));
         setPrefsOpen(true);
         setBannerOpen(true);
       },
@@ -120,9 +125,10 @@ export default function ConsentProvider({ children }) {
             if (record) {
               setPrefsOpen(false);
               setBannerOpen(false);
-              setDraft(record.categories);
+              setDraft(draftCategories(record.categories));
             } else {
               setPrefsOpen(false);
+              setDraft(draftCategories());
             }
           }}
         />

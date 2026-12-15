@@ -59,13 +59,13 @@ export default function CookieBanner({
   }, [prefsOpen, onClosePrefs]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[10000] p-3 sm:p-4">
+    <div className="pointer-events-none fixed bottom-0 left-0 z-[10000] p-3 sm:p-4">
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="pointer-events-auto mx-auto w-full max-w-[920px] rounded-[20px] border border-[#D6E4FF] bg-white p-4 text-[#151A2D] shadow-[0_16px_40px_rgba(0,22,103,0.18)] sm:p-5"
+        className="pointer-events-auto w-full max-w-[min(100vw-1.5rem,420px)] rounded-[20px] border border-[#D6E4FF] bg-white p-4 text-[#151A2D] shadow-[0_16px_40px_rgba(0,22,103,0.18)] sm:max-w-[420px] sm:p-5"
       >
         <h2 id={titleId} className="text-[18px] font-semibold text-[#001667]">
           {prefsOpen ? "Cookie Preferences" : "Cookies and privacy choices"}

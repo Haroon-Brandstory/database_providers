@@ -65,7 +65,7 @@ export default function CookieBanner({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="pointer-events-auto w-full max-w-[min(100vw-1.5rem,420px)] rounded-[20px] border border-[#D6E4FF] bg-white p-4 text-[#151A2D] shadow-[0_16px_40px_rgba(0,22,103,0.18)] sm:max-w-[420px] sm:p-5"
+        className="pointer-events-auto w-full max-w-[min(100vw-1.5rem,550px)] rounded-[20px] border border-[#D6E4FF] bg-white p-4 text-[#151A2D] shadow-[0_16px_40px_rgba(0,22,103,0.18)] sm:max-w-[550px] sm:p-5"
       >
         <h2 id={titleId} className="text-[18px] font-semibold text-[#001667]">
           {prefsOpen ? "Cookie Preferences" : "Cookies and privacy choices"}
